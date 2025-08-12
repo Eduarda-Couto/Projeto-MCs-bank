@@ -1,6 +1,20 @@
 print ("Bem-vindo ao banco MCs Bank")
 
 contas_validas = ["001" , "002" , "003" , "004" , "005" , "006", "007", "008", "009", "010"]
+dados_clientes = {}  # Dicionário para armazenar CPF e endereço por conta
+
+# Função usando *args e **kwargs para armazenar dados do cliente
+def cadastrar_dados(codigo_conta, *args, **kwargs):
+    """
+    *args -> CPF, outros dados livres
+    **kwargs -> dados nomeados como rua, numero, cidade, estado
+    """
+    dados_clientes[codigo_conta] = {
+        "cpf": args[0] if len(args) > 0 else None,
+        "outros": args[1:] if len(args) > 1 else [],
+        "endereco": kwargs
+    }
+
 
 menu_inicial = """
 [c] Conta
@@ -99,3 +113,7 @@ while True:
         break
     else:
         print("Operação inválida")
+
+print("\n📋 Dados dos clientes cadastrados:")
+for conta, dados in dados_clientes.items():
+    print(f"Conta: {conta} | CPF: {dados['cpf']} | Endereço: {dados['endereco']}")
